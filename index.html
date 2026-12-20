@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紫微斗數排盤（三合派）</title>
+<meta name="description" content="以三合派為主的紫微斗數排盤工具：十二宮盤面、三方四正、大限流年切換。僅供文化參考。">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>紫微斗數排盤</h1>
+  <span class="topbar-sub">三合派 · 三方四正</span>
+  <div class="topbar-actions">
+    <button type="button" id="btn-copy">複製命盤文字</button>
+    <button type="button" id="btn-save">保存命盤</button>
+    <button type="button" id="btn-print">列印</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel input-panel" aria-label="輸入與設定">
+    <h2>出生資料</h2>
+    <label>姓名
+      <input type="text" id="in-name" placeholder="未命名" autocomplete="off">
+    </label>
+    <label>性別
+      <select id="in-gender">
+        <option value="female" selected>女</option>
+        <option value="male">男</option>
+      </select>
+    </label>
+
+    <div class="mode-toggle" role="tablist" aria-label="曆法">
+      <button type="button" id="mode-solar" class="mode-btn active">國曆</button>
+      <button type="button" id="mode-lunar" class="mode-btn">農曆</button>
+    </div>
+
+    <fieldset id="solar-fields">
+      <legend>國曆日期時間</legend>
+      <label>日期
+        <input type="date" id="in-solar-date" value="1988-03-08">
+      </label>
+      <label>時間
+        <input type="time" id="in-solar-time" value="14:30">
+      </label>
+    </fieldset>
+
+    <fieldset id="lunar-fields" hidden>
+      <legend>農曆日期時辰</legend>
+      <div class="row-3">
+        <label>年<input type="number" id="in-lunar-year" value="1988" min="1800" max="2200"></label>
+        <label>月<input type="number" id="in-lunar-month" value="1" min="1" max="12"></label>
+        <label>日<input type="number" id="in-lunar-day" value="21" min="1" max="30"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="in-lunar-leap"> 閏月</label>
+      <label>時辰
+        <select id="in-lunar-hour"></select>
+      </label>
+    </fieldset>
+
+    <details class="settings" open>
+      <summary>排盤設定（流派差異）</summary>
+      <label>閏月算法
+        <select id="set-leap">
+          <option value="split15" selected>十五日（含）前算本月，之後算下月（預設）</option>
+          <option value="next">閏月算下月</option>
+          <option value="current">閏月算本月</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="set-latezi" checked>
+        晚子時（23:00–23:59）算次日（預設開啟）
+      </label>
+      <label class="check">
+        <input type="checkbox" id="set-truesolar">
+        真太陽時修正（平均太陽時，未含均時差；僅國曆模式）
+      </label>
+      <div class="row-2">
+        <label>出生地經度（東經）
+          <input type="number" id="set-longitude" value="121.56" step="0.01">
+        </label>
+        <label>標準經線
+          <input type="number" id="set-meridian" value="120" step="0.5">
+        </label>
+      </div>
+      <p class="hint">四化採通行三合派表；戊干右弼化科、庚干太陰化科、壬干左輔化科等處各派有異，詳見 README。</p>
+    </details>
+
+    <button type="button" id="btn-chart" class="primary">排盤</button>
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <p id="form-warning" class="warning" hidden></p>
+
+    <h2>已保存命盤</h2>
+    <ul id="saved-list" class="saved-list"></ul>
+    <p class="hint" id="saved-empty">尚無保存的命盤（保存在此瀏覽器 localStorage）。</p>
+  </aside>
+
+  <section class="chart-area" aria-label="命盤">
+    <div class="chart-wrap" id="chart-wrap">
+      <div class="chart-grid" id="chart-grid"></div>
+      <svg class="chart-lines" id="chart-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+    </div>
+
+    <div class="limit-bars">
+      <div class="limit-row">
+        <span class="limit-label">大限</span>
+        <div class="chips" id="decade-chips"></div>
+      </div>
+      <div class="limit-row">
+        <span class="limit-label">流年</span>
+        <div class="chips" id="year-chips"></div>
+        <span class="year-jump">
+          <input type="number" id="in-flow-year" aria-label="指定流年年份">
+          <button type="button" id="btn-flow-year">前往</button>
+        </span>
+      </div>
+    </div>
+
+    <section class="panel detail-panel" aria-label="三方四正詳情">
+      <h2 id="detail-title">三方四正</h2>
+      <div id="detail-body"></div>
+    </section>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>三合派排盤 · 點擊任一宮位查看三方四正 · 本工具僅供文化參考，不構成任何決策建議。</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
